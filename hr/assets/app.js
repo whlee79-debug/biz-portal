@@ -134,7 +134,7 @@ function renderNav(active) {
   const site = { name: "HR Portal", sub: "People &amp; Operations", home: "./", homeLabel: "HR 홈" };
   const groups = [
     ["현황", [
-      ["index.html", "인사·총무 현황", I.chart],
+      ["overview.html", "인사·총무 현황", I.chart],
       ["people.html", "인력·조직", I.people],
       ["recruiting.html", "채용", I.target]
     ]],

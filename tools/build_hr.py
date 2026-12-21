@@ -6,7 +6,8 @@
 hr/ 폴더 하나만으로 돌아가는 독립 사이트입니다. 서버에서는 이 폴더를 HR 전용 도메인의
 루트로 씁니다(deploy/hr.nginx.conf). 재무 숫자·경영 대시보드 링크가 섞이면 실패합니다.
 
-    hr/index.html        직접 작성 (인사·총무 현황)
+    hr/index.html        직접 작성 (랜딩페이지 = 홈)
+    hr/overview.html     직접 작성 (인사·총무 현황)
     hr/*.html            dashboard/ 화면 복사
     hr/assets/           style·chart 복사, app.js(HR 메뉴), data.js(재무 제외)
     hr/chatbot/          hr-chatbot 저장소의 화면을 복사하고 메뉴만 HR용으로 교체
@@ -37,7 +38,7 @@ HEADER = ("<!-- 자동 생성: tools/build_hr.py — 직접 고치지 말고 원
 HR_NAV = """const site = { name: "HR Portal", sub: "People &amp; Operations", home: "./", homeLabel: "HR 홈" };
   const groups = [
     ["현황", [
-      ["index.html", "인사·총무 현황", I.chart],
+      ["overview.html", "인사·총무 현황", I.chart],
       ["people.html", "인력·조직", I.people],
       ["recruiting.html", "채용", I.target]
     ]],
@@ -110,6 +111,7 @@ def build_chatbot():
     for old, new in (
         ('class="brand" href="/"', 'class="brand" href="../"'),
         ('<a href="/">', '<a href="../">'),
+        ('href="/dashboard/index.html"', 'href="../overview.html"'),
         ('href="/dashboard/', 'href="../'),
         ('href="/chatbot/"', 'href="./"'),
         ('href="/favicon', 'href="../favicon'),
@@ -150,7 +152,8 @@ def build():
     for name in FAVICONS:
         shutil.copyfile(os.path.join(ROOT, name), os.path.join(DST, name))
         os.chmod(os.path.join(DST, name), 0o644)
-    os.chmod(os.path.join(DST, "index.html"), 0o644)
+    for name in ("index.html", "overview.html"):
+        os.chmod(os.path.join(DST, name), 0o644)
     build_chatbot()
 
     bad = check()
