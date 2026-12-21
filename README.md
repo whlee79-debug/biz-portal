@@ -70,7 +70,7 @@ bash tools/deploy.sh             # 검증 통과 시에만 서버 배포
 | `tools/normalize.py` | 월 배열 기준 정규화 |
 | `tools/verify.py` | 정합성 검증 |
 | `tools/build.py` | `data.js` 생성 |
-| `tools/build_hr.py` | 인사·총무 사이트(`/hr/`) 생성 — 재무 없는 화면만 복사 |
+| `tools/build_hr.py` | 인사·총무 사이트(`hr/`) 생성 — 재무 데이터·경영 링크 없이 단독으로 돌아가는 사이트 |
 | `tools/deploy.sh` | GCP VM으로 정적 파일 업로드 |
 | `tools/fetch_notion.py` | (이전) 노션이 원본이던 시절의 수집기 |
 

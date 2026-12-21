@@ -131,38 +131,28 @@ function renderNav(active) {
     calc: '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 7.5h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>',
     funnel: '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17l-6.5 8v7l-4 2v-9z"/></svg>'
   };
-  // /hr/ 아래 페이지는 인사·총무용 사이트로 보여준다 — 재무 메뉴와 경영 대시보드 링크를 빼서
-  // 인사총무 지원서에 이 주소만 따로 넣을 수 있게 한다.
-  const hr = location.pathname.startsWith("/hr/");
-  const tools = ["도구", [
-    ["simulator.html", "인건비 시뮬레이터", I.calc],
-    ["pipeline.html", "채용 파이프라인", I.funnel],
-    ["/chatbot/", "HR 챗봇", I.chat]
-  ]];
-  // 현황 조회 페이지와 시뮬레이션 도구를 그룹으로 구분한다.
-  const groups = hr ? [
-    ["현황", [
-      ["index.html", "인사·총무 현황", I.chart],
-      ["people.html", "인력·조직", I.people],
-      ["recruiting.html", "채용", I.target]
-    ]],
-    tools
-  ] : [
+  /* NAV:START — build_hr.py 가 HR 사이트용 app.js 를 만들 때 이 블록을 통째로 바꾼다 */
+  const site = { name: "Biz Portal", sub: "Executive Dashboard", home: "/", homeLabel: "포털 홈" };
+  const groups = [
     ["현황", [
       ["index.html", "종합 현황", I.chart],
       ["finance.html", "재무", I.coin],
       ["people.html", "인력·조직", I.people],
       ["recruiting.html", "채용", I.target]
     ]],
-    tools
+    ["도구", [
+      ["simulator.html", "인건비 시뮬레이터", I.calc],
+      ["pipeline.html", "채용 파이프라인", I.funnel],
+      ["/chatbot/", "HR 챗봇", I.chat]
+    ]]
   ];
-  const home = hr ? "/hr/" : "/";
+  /* NAV:END */
   const el = document.createElement("aside");
   el.className = "sidebar";
   el.innerHTML = `
-    <a class="brand" href="${home}">
+    <a class="brand" href="${site.home}">
       <span class="logo">◆</span>
-      <span><b>${hr ? "HR Portal" : "Biz Portal"}</b><small>${hr ? "People &amp; Operations" : "Executive Dashboard"}</small></span>
+      <span><b>${site.name}</b><small>${site.sub}</small></span>
     </a>
     <nav class="side-nav">
       ${groups.map(([g, items]) =>
@@ -172,7 +162,7 @@ function renderNav(active) {
       ).join("")}
     </nav>
     <div class="side-foot">
-      <a href="${home}">${I.home}<span class="ftxt">${hr ? "HR 홈" : "포털 홈"}</span></a>
+      <a href="${site.home}">${I.home}<span class="ftxt">${site.homeLabel}</span></a>
     </div>`;
   document.body.prepend(el);
   if (typeof DATA !== "undefined") fillPeriod();

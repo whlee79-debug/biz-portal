@@ -33,6 +33,8 @@ COMMENTS = {
     "officeStaff": "사무직(연구·영업·구매·경영지원)",
     "dispatchStaff": "파견직 평균 인원",
     "dispatchManDays": "파견 공수(연인원)",
+    "dispatchCost": "파견용역비(백만 원)",
+    "laborRatioPct": "매출 대비 정직원 인건비(%)",
     "overtimeHours": "잔업 시간(생산직 합계)",
     "holidayHours": "특근(휴일근로) 시간",
     "allowance": "잔업·특근 수당(백만 원)",
@@ -75,6 +77,17 @@ def block(fields):
     return "\n".join(lines)
 
 
+def people_metrics(src):
+    """정직원 인건비(월별)와 누적 퇴사율 — HR 사이트(build_hr.py)도 같은 규칙을 쓴다."""
+    kpi, labor = src["kpi"], src["manufacturing"]["labor"]
+    office_cost = sum(d["cost"] for d in src["departments"] if d["group"] == "사무직")
+    labor_cost = [v + office_cost for v in labor]
+    leaves_total = sum(v for v in kpi["leaves"] if v)
+    avg_headcount = sum(kpi["headcount"]) / float(len(kpi["headcount"]))
+    attrition = round(leaves_total * 100.0 / avg_headcount, 1) if avg_headcount else 0.0
+    return labor_cost, attrition
+
+
 def main():
     with open(SOURCE_PATH, encoding="utf-8") as f:
         src = json.load(f)
@@ -89,12 +102,9 @@ def main():
     margin = [round(profit[i] * 100.0 / kpi["revenue"][i], 1) if kpi["revenue"][i] else 0
               for i in range(n)]
 
-    office_cost = sum(d["cost"] for d in src["departments"] if d["group"] == "사무직")
-    labor_cost = [mfg["labor"][i] + office_cost for i in range(n)]
-
-    leaves_total = sum(v for v in kpi["leaves"] if v)
-    avg_headcount = sum(kpi["headcount"]) / float(n)
-    attrition = round(leaves_total * 100.0 / avg_headcount, 1) if avg_headcount else 0.0
+    labor_cost, attrition = people_metrics(src)
+    labor_ratio = [round(labor_cost[i] * 100.0 / kpi["revenue"][i], 1) if kpi["revenue"][i] else 0
+                   for i in range(n)]
 
     departments = [{"name": d["name"], "count": d["count"], "cost": d["cost"], "note": d["note"]}
                    for d in src["departments"]]
@@ -197,6 +207,7 @@ const DATA = {{
         people=block([
             ("headcount", kpi["headcount"]),
             ("laborCost", labor_cost),
+            ("laborRatioPct", labor_ratio),
             ("joins", kpi["joins"]),
             ("leaves", kpi["leaves"]),
             ("notes", src["notes"]["people"]),
@@ -207,6 +218,7 @@ const DATA = {{
             ("officeStaff", src["shift"]["officeStaff"]),
             ("dispatchStaff", src["shift"]["dispatchStaff"]),
             ("dispatchManDays", src["shift"]["dispatchManDays"]),
+            ("dispatchCost", mfg["dispatch"]),
             ("overtimeHours", src["shift"]["overtimeHours"]),
             ("holidayHours", src["shift"]["holidayHours"]),
             ("allowance", src["shift"]["allowance"]),
