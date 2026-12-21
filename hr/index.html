@@ -161,8 +161,8 @@ document.getElementById("kpis").innerHTML = `
 const hrDecisions = DATA.decisions.filter(d => /인력|채용|인건비|교육|복리|근태|안전|임금|인사/.test(d.title));
 const hcDiff = P.headcount[last] - P.headcount[prev];
 document.getElementById("headline").textContent =
-  `정직원 ${P.headcount[last]}명(전월 ${hcDiff >= 0 ? "+" : ""}${hcDiff}), ${ytd} 입사 ${sum(P.joins)}명·퇴사 ${sum(P.leaves)}명으로 누적 퇴사율 ${P.attritionPct}%. ` +
-  `물량 증가로 생산직 1인당 잔업 ${otPer[last]}시간·파견 ${SH.dispatchStaff[last]}명을 운영 중이며, 무재해 ${S.noAccidentDays[last]}일째입니다. ` +
+  `정직원 ${P.headcount[last]}명(${hcDiff === 0 ? "전월과 같음" : `전월 ${hcDiff > 0 ? "+" : ""}${hcDiff}`}), ${ytd} 입사 ${sum(P.joins)}명·퇴사 ${sum(P.leaves)}명으로 누적 퇴사율 ${P.attritionPct}%. ` +
+  `생산직 1인당 잔업 ${otPer[last]}시간·파견 ${SH.dispatchStaff[last]}명을 운영 중이며, 무재해 ${S.noAccidentDays[last]}일째입니다. ` +
   `채용은 ${openPos.length}개 포지션에서 ${active.length}명이 전형 중이고, 인사 관련 의사결정 안건은 ${hrDecisions.length}건입니다.`;
 
 /* 의사결정 — 인사·총무 관련 안건만 */
