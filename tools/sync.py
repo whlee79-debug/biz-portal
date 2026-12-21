@@ -42,6 +42,9 @@ def main():
     if run("build.py") != 0:
         return 1
 
+    if run("build_hr.py") != 0:
+        return 1
+
     print("\n완료. 배포하려면: bash tools/deploy.sh")
     return 0
 

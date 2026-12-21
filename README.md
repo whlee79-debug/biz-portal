@@ -15,6 +15,7 @@ HR 규정 챗봇을 한 사이트로 묶은 포트폴리오입니다.
 | 채용 | [`/dashboard/recruiting.html`](https://wonho98.duckdns.org/dashboard/recruiting.html) |
 | 채용 채널 분석 | [`/dashboard/pipeline.html`](https://wonho98.duckdns.org/dashboard/pipeline.html) |
 | 인건비 시뮬레이터 | [`/dashboard/simulator.html`](https://wonho98.duckdns.org/dashboard/simulator.html) |
+| 인사·총무 현황 대시보드 (재무 제외) | [`/hr/`](https://wonho98.duckdns.org/hr/) |
 | HR 규정 챗봇 | [`/chatbot/`](https://wonho98.duckdns.org/chatbot/) · 코드는 [hr-chatbot](https://github.com/whlee79-debug/hr-chatbot) |
 
 ## 왜 만들었나
@@ -69,6 +70,7 @@ bash tools/deploy.sh             # 검증 통과 시에만 서버 배포
 | `tools/normalize.py` | 월 배열 기준 정규화 |
 | `tools/verify.py` | 정합성 검증 |
 | `tools/build.py` | `data.js` 생성 |
+| `tools/build_hr.py` | 인사·총무 사이트(`/hr/`) 생성 — 재무 없는 화면만 복사 |
 | `tools/deploy.sh` | GCP VM으로 정적 파일 업로드 |
 | `tools/fetch_notion.py` | (이전) 노션이 원본이던 시절의 수집기 |
 

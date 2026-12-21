@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👥 인사·총무 현황 대시보드</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon-32.png">
+<link rel="stylesheet" href="../dashboard/assets/style.css?v=15">
+<script src="../dashboard/assets/chart.umd.min.js"></script>
+<script src="../dashboard/assets/data.js?v=15"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <b>인사·총무 현황 대시보드</b>
+    <span class="chip accent"><span data-fill="asof"></span> 기준</span>
+    <span class="chip">인건비 단위: 백만 원</span>
+    <span class="chip end" id="chip-synced"></span>
+  </div>
+  <div class="page-head">
+    <h1>👥 인사·총무 현황 대시보드</h1>
+    <div class="meta" id="meta"></div>
+    <p class="lede">입·퇴사, 채용, 근태·파견, 안전 자료가 팀마다 다른 엑셀에 흩어져 있었습니다. 인사·총무가 매달 챙기는 숫자를 한 화면에 모으고 <b>사람과 관련된 의사결정만 위로 올려</b>, 인력 회의 전에 바로 판단할 수 있게 만들었습니다.</p>
+  </div>
+
+  <h2 class="sec"><span class="sec-no">01</span>인사 요약</h2>
+  <div class="kpis" id="kpis"></div>
+  <blockquote style="margin-top:14px" id="headline"></blockquote>
+
+  <h2 class="sec"><span class="sec-no">02</span>의사결정 요청</h2>
+  <div class="decisions" id="decisions"></div>
+
+  <div class="grid2 sec-gap">
+    <div class="tcard">
+      <div class="tc-head">
+        <h3><span class="sec-no">03</span>인력 운영 요약</h3>
+        <div class="sub">상세는 <a href="people.html">인력·조직 대시보드</a> 참조</div>
+      </div>
+      <div class="tbl-wrap plain">
+        <table class="fit">
+          <thead><tr><th>구분</th><th data-fill="lastm"></th><th>비고</th></tr></thead>
+          <tbody id="tbl-people-summary"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tc-head">
+        <h3><span class="sec-no">04</span>근태·안전 요약</h3>
+        <div class="sub">생산직 근태와 안전보건 지표 · 경영지원팀 취합</div>
+      </div>
+      <div class="tbl-wrap plain">
+        <table class="fit">
+          <thead><tr><th>구분</th><th data-fill="lastm"></th><th>비고</th></tr></thead>
+          <tbody id="tbl-ops-summary"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2 sec-gap">
+    <div class="card">
+      <h3><span class="sec-no">05</span>월별 입·퇴사</h3>
+      <div class="sub"><span data-fill="range"></span> · 명</div>
+      <div class="chart-box short"><canvas id="chart-moves"></canvas></div>
+    </div>
+    <div class="card">
+      <h3><span class="sec-no">06</span>생산직 1인당 잔업 · 아차사고</h3>
+      <div class="sub">잔업 시간(왼쪽) · 아차사고 신고 건수 · <span data-fill="range"></span></div>
+      <div class="chart-box short"><canvas id="chart-ot"></canvas></div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="sec-no">07</span>채용 포지션 현황</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>포지션</th><th>부서</th><th>고용형태</th><th class="num">채용 인원</th><th class="num">진행 후보자</th><th>오픈일</th><th>마감 목표일</th><th>상태</th></tr></thead>
+      <tbody id="tbl-positions"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec"><span class="sec-no">08</span>상세 보기</h2>
+  <div class="links">
+    <a class="link-card" href="people.html">
+      <div class="t">인력·조직 대시보드</div>
+      <div class="d">부서별 인원·인건비, 입퇴사·이직률, 근태·파견 인력</div>
+      <span class="arrow">자세히 보기 →</span>
+    </a>
+    <a class="link-card" href="recruiting.html">
+      <div class="t">2026 채용 대시보드</div>
+      <div class="d">후보자 칸반, 포지션 관리, 채널별 채용 성과</div>
+      <span class="arrow">자세히 보기 →</span>
+    </a>
+    <a class="link-card" href="simulator.html">
+      <div class="t">인건비 시뮬레이터</div>
+      <div class="d">4대보험·퇴직급여 포함 총부담과 채용·감축 등 6개 시나리오 비교</div>
+      <span class="arrow">열기 →</span>
+    </a>
+    <a class="link-card" href="pipeline.html">
+      <div class="t">채용 파이프라인 분석</div>
+      <div class="d">채널별 1명당 채용 원가·소요일과 목표 인원 역산</div>
+      <span class="arrow">열기 →</span>
+    </a>
+    <a class="link-card" href="/chatbot/">
+      <div class="t">HR 규정 챗봇</div>
+      <div class="d">휴가·복리후생·근태 규정을 질문하면 근거 조항과 함께 답변</div>
+      <span class="arrow">열기 →</span>
+    </a>
+  </div>
+
+  <footer class="site">Portfolio Demo · 모든 데이터는 가상의 데모 데이터입니다.</footer>
+</div>
+
+<script src="../dashboard/assets/app.js?v=15"></script>
+<script>
+renderNav("index.html");
+const P = DATA.people, SH = DATA.shift, S = DATA.safety, R = DATA.recruiting;
+const last = P.headcount.length - 1, prev = last - 1;
+const sum = a => a.reduce((x, y) => x + y, 0);
+const ytd = `${parseInt(DATA.months[0].slice(5), 10)}~${parseInt(DATA.months[last].slice(5), 10)}월`;
+
+function delta(cur, pre, unit, lowerIsBetter) {
+  const d = +(cur - pre).toFixed(1);
+  if (d === 0) return `<div class="delta"><span class="vs">전월과 같음</span></div>`;
+  const cls = (d > 0) !== !!lowerIsBetter ? "up" : "down";
+  return `<div class="delta ${cls}">${d > 0 ? "▲" : "▼"} ${Math.abs(d).toLocaleString()}${unit} <span class="vs">전월 대비</span></div>`;
+}
+function spark(series, color) {
+  const w = 120, h = 30, n = series.length;
+  const min = Math.min(...series), max = Math.max(...series), r = (max - min) || 1;
+  const xy = i => `${(i / (n - 1) * (w - 6) + 3).toFixed(1)},${(h - 4 - (series[i] - min) / r * (h - 8)).toFixed(1)}`;
+  const pts = series.map((_, i) => xy(i)).join(" ");
+  const [lx, ly] = xy(n - 1).split(",");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <circle cx="${lx}" cy="${ly}" r="2.6" fill="${color}"/></svg>`;
+}
+
+/* 파생값 */
+const otPer = SH.overtimeHours.map((h, i) => +(h / SH.prodStaff[i]).toFixed(1));
+const active = R.candidates.filter(c => /^[1-4]\./.test(c.stage));
+const openPos = R.positions.filter(p => p.status === "진행중");
+const hcAvg = (sum(P.headcount) / P.headcount.length).toFixed(1);
+const perHead = (P.laborCost[last] / P.headcount[last]).toFixed(1);
+
+document.getElementById("meta").textContent =
+  `${DATA.asOf} 기준 · 화장품 ODM·OEM 제조 · 정직원 ${P.headcount[last]}명(파견 ${SH.dispatchStaff[last]}명 별도) · 작성: 경영지원팀(인사·총무)`;
+document.getElementById("chip-synced").textContent = `갱신 ${DATA.months[last]}`;
+
+/* KPI */
+document.getElementById("kpis").innerHTML = `
+  <div class="kpi"><div class="label">총원</div><div class="value">${P.headcount[last]} <small>명</small></div>${delta(P.headcount[last], P.headcount[prev], "명")}${spark(P.headcount, "var(--s-rev)")}</div>
+  <div class="kpi"><div class="label">정직원 인건비</div><div class="value">${P.laborCost[last]} <small>백만 원 · 1인당 ${perHead}</small></div>${delta(P.laborCost[last], P.laborCost[prev], "", true)}${spark(P.laborCost, "var(--s-profit)")}</div>
+  <div class="kpi"><div class="label">누적 퇴사율 (${ytd})</div><div class="value">${P.attritionPct} <small>% · 퇴사 ${sum(P.leaves)}명</small></div><div class="delta"><span class="vs">입사 ${sum(P.joins)}명 · 평균 인원 ${hcAvg}명</span></div>${spark(P.leaves, "var(--s-cost)")}</div>
+  <div class="kpi"><div class="label">채용 진행</div><div class="value">${active.length} <small>명 · 오픈 ${openPos.length}개 포지션</small></div><div class="delta"><span class="vs">충원 목표 ${sum(openPos.map(p => p.count))}명</span></div></div>
+  <div class="kpi"><div class="label">생산직 1인당 잔업</div><div class="value">${otPer[last]} <small>시간/월</small></div>${delta(otPer[last], otPer[prev], "h", true)}${spark(otPer, "var(--s-aux)")}</div>
+  <div class="kpi"><div class="label">무재해 일수</div><div class="value">${S.noAccidentDays[last]} <small>일</small></div><div class="delta"><span class="vs">산재 ${sum(S.accidents)}건 · 아차사고 ${sum(S.nearMiss)}건(${ytd})</span></div>${spark(S.noAccidentDays, "var(--s-profit)")}</div>`;
+
+/* 한 줄 요약 — 데이터에서 문장을 만든다 */
+const hrDecisions = DATA.decisions.filter(d => /인력|채용|인건비|교육|복리|근태|안전|임금|인사/.test(d.title));
+const hcDiff = P.headcount[last] - P.headcount[prev];
+document.getElementById("headline").textContent =
+  `정직원 ${P.headcount[last]}명(전월 ${hcDiff >= 0 ? "+" : ""}${hcDiff}), ${ytd} 입사 ${sum(P.joins)}명·퇴사 ${sum(P.leaves)}명으로 누적 퇴사율 ${P.attritionPct}%. ` +
+  `물량 증가로 생산직 1인당 잔업 ${otPer[last]}시간·파견 ${SH.dispatchStaff[last]}명을 운영 중이며, 무재해 ${S.noAccidentDays[last]}일째입니다. ` +
+  `채용은 ${openPos.length}개 포지션에서 ${active.length}명이 전형 중이고, 인사 관련 의사결정 안건은 ${hrDecisions.length}건입니다.`;
+
+/* 의사결정 — 인사·총무 관련 안건만 */
+document.getElementById("decisions").innerHTML = hrDecisions.length
+  ? hrDecisions.map((d, i) => `
+    <div class="decision">
+      <span class="no">${i + 1}</span>
+      <span class="title">${d.title}</span>
+      <span class="desc">${d.desc}</span>
+      ${d.due ? `<span class="due">⏰ 기한 ${d.due}</span>` : ""}
+    </div>`).join("")
+  : `<div class="decision"><span class="desc">이번 달 인사·총무 관련 의사결정 안건은 없습니다.</span></div>`;
+
+/* 인력 운영 요약 */
+document.getElementById("tbl-people-summary").innerHTML = `
+  <tr><td><strong>총원</strong></td><td>${P.headcount[last]}명</td><td class="muted">생산직 ${SH.prodStaff[last]} · 사무직 ${SH.officeStaff[last]} · ${P.notes[last] || "—"}</td></tr>
+  <tr><td><strong>파견 인력</strong></td><td>${SH.dispatchStaff[last]}명</td><td class="muted">공수 ${SH.dispatchManDays[last]}일 · 연중 최대 ${Math.max(...SH.dispatchStaff)}명(성수기)</td></tr>
+  <tr><td><strong>입사 / 퇴사 (${ytd})</strong></td><td>${sum(P.joins)} / ${sum(P.leaves)}명</td><td class="muted">순증 ${sum(P.joins) - sum(P.leaves)}명</td></tr>
+  <tr><td><strong>누적 퇴사율</strong></td><td>${P.attritionPct}%</td><td class="muted">퇴사 ${sum(P.leaves)}명 / 평균 인원 ${hcAvg}명</td></tr>
+  <tr><td><strong>정직원 인건비</strong></td><td>${P.laborCost[last]}</td><td class="muted">1인당 월 ${perHead}백만 원 · 잔업·특근 수당 ${SH.allowance[last]} 포함</td></tr>`;
+
+/* 근태·안전 요약 */
+const weekly = (otPer[last] / 4.345).toFixed(1);
+document.getElementById("tbl-ops-summary").innerHTML = `
+  <tr><td><strong>잔업 시간</strong></td><td>${SH.overtimeHours[last].toLocaleString()}h</td><td class="muted">생산직 1인당 월 ${otPer[last]}h (주 약 ${weekly}h · 주 52시간 한도 내)</td></tr>
+  <tr><td><strong>특근 시간</strong></td><td>${SH.holidayHours[last].toLocaleString()}h</td><td class="muted">휴일근로 · 연중 최대 ${Math.max(...SH.holidayHours).toLocaleString()}h</td></tr>
+  <tr><td><strong>잔업·특근 수당</strong></td><td>${SH.allowance[last]}</td><td class="muted">${ytd} 누계 ${sum(SH.allowance)}백만 원</td></tr>
+  <tr><td><strong>무재해 일수</strong></td><td>${S.noAccidentDays[last]}일</td><td class="muted">${ytd} 산업재해 ${sum(S.accidents)}건</td></tr>
+  <tr><td><strong>아차사고 신고</strong></td><td>${S.nearMiss[last]}건</td><td class="muted">${ytd} 누계 ${sum(S.nearMiss)}건 — 예방활동으로 장려</td></tr>`;
+
+/* 차트 */
+makeBarChart("chart-moves", DATA.monthLabels, [
+  { label: "입사", data: P.joins, backgroundColor: THEME.rev },
+  { label: "퇴사", data: P.leaves, backgroundColor: THEME.cost }
+], { unit: "명", thickness: 14 });
+
+makeLineChart("chart-ot", DATA.monthLabels, [
+  lineDS("1인당 잔업(h)", otPer, THEME.aux),
+  lineDS("아차사고(건)", S.nearMiss, THEME.cost)
+], { zero: true });
+
+/* 채용 포지션 */
+const stPill = s => s === "진행중" ? "blue" : s === "마감" ? "gray" : "yellow";
+document.getElementById("tbl-positions").innerHTML = R.positions.map(p => `
+  <tr><td><strong>${p.name}</strong></td><td>${p.dept}</td><td>${p.type}</td>
+  <td class="num">${p.count}</td><td class="num">${active.filter(c => c.position === p.name).length}</td>
+  <td>${p.opened}</td><td>${p.target}</td><td><span class="pill ${stPill(p.status)}">${p.status}</span></td></tr>`).join("");
+</script>
+</body>
+</html>

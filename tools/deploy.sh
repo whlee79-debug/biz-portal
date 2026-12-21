@@ -45,10 +45,14 @@ if [ "${1:-}" != "--skip-verify" ]; then
 fi
 
 echo
+echo "── 인사·총무 사이트(/hr/) 생성 ──"
+python3 tools/build_hr.py
+
+echo
 echo "── 업로드 (${VM}, ${ZONE}) ──"
 "$GCLOUD" compute ssh "$VM" --zone="$ZONE" --command="rm -rf ${REMOTE_TMP} && mkdir -p ${REMOTE_TMP}"
 "$GCLOUD" compute scp --recurse \
-  index.html favicon.ico favicon-32.png favicon.svg dashboard \
+  index.html favicon.ico favicon-32.png favicon.svg dashboard hr \
   "$VM:${REMOTE_TMP}/" --zone="$ZONE"
 
 echo
