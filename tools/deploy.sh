@@ -71,4 +71,6 @@ echo "── 반영 ──"
   sudo nginx -t && sudo systemctl reload nginx"
 
 echo
-echo "배포 완료 → http://34.83.67.147/dashboard/"
+echo "배포 완료"
+echo "  경영관리용 → https://wonho98.duckdns.org/dashboard/"
+echo "  인사총무용 → https://wonho-hr.duckdns.org/"

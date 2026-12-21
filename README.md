@@ -15,7 +15,7 @@ HR 규정 챗봇을 한 사이트로 묶은 포트폴리오입니다.
 | 채용 | [`/dashboard/recruiting.html`](https://wonho98.duckdns.org/dashboard/recruiting.html) |
 | 채용 채널 분석 | [`/dashboard/pipeline.html`](https://wonho98.duckdns.org/dashboard/pipeline.html) |
 | 인건비 시뮬레이터 | [`/dashboard/simulator.html`](https://wonho98.duckdns.org/dashboard/simulator.html) |
-| 인사·총무 현황 대시보드 (재무 제외) | [`/hr/`](https://wonho98.duckdns.org/hr/) |
+| 인사·총무 현황 대시보드 (재무 제외) | [wonho-hr.duckdns.org](https://wonho-hr.duckdns.org/) |
 | HR 규정 챗봇 | [`/chatbot/`](https://wonho98.duckdns.org/chatbot/) · 코드는 [hr-chatbot](https://github.com/whlee79-debug/hr-chatbot) |
 
 ## 왜 만들었나
